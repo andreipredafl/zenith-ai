@@ -31,3 +31,11 @@ INSERT INTO subscriptions (id, merchant_id, subscriber_id, plan_id, canceled_at)
   ('bbbbbbbb-0000-4000-8000-000000000031', 'bbbbbbbb-0000-4000-8000-000000000001',
    'bbbbbbbb-0000-4000-8000-000000000011', 'bbbbbbbb-0000-4000-8000-000000000021', NULL)
 ON CONFLICT (id) DO NOTHING;
+
+INSERT INTO cancellation_offers (id, merchant_id, type, pause_days, plan_id, discount_percent) VALUES
+  ('aaaaaaaa-0000-4000-8000-000000000051', 'aaaaaaaa-0000-4000-8000-000000000001', 'pause', 30, NULL, NULL),
+  ('aaaaaaaa-0000-4000-8000-000000000052', 'aaaaaaaa-0000-4000-8000-000000000001', 'downgrade', NULL,
+   'aaaaaaaa-0000-4000-8000-000000000022', NULL),
+  ('aaaaaaaa-0000-4000-8000-000000000053', 'aaaaaaaa-0000-4000-8000-000000000001', 'discount', NULL, NULL, 20),
+  ('bbbbbbbb-0000-4000-8000-000000000051', 'bbbbbbbb-0000-4000-8000-000000000001', 'discount', NULL, NULL, 10)
+ON CONFLICT (id) DO NOTHING;
