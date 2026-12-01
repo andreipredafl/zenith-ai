@@ -1,5 +1,6 @@
 import { Router } from "express";
-import { startCancellation } from "../data/cancellations";
+import { findCancellationSubscription, listOffers, startCancellation } from "../data/cancellations";
+import { eligibleOffers } from "../eligibility";
 import { isUuid } from "../utils/uuid";
 
 const router = Router();
@@ -24,6 +25,29 @@ router.post("/cancellations", async (req, res) => {
   }
 
   res.status(201).json({ cancellation });
+});
+
+router.get("/cancellations/:id/offers", async (req, res) => {
+  const { merchantId, subscriberId } = req.auth;
+  if (!subscriberId) {
+    res.status(401).json({ error: "Unauthorized" });
+    return;
+  }
+
+  const cancellationId = req.params.id;
+  if (!isUuid(cancellationId)) {
+    res.status(404).json({ error: "Not Found" });
+    return;
+  }
+
+  const subscription = await findCancellationSubscription(merchantId, subscriberId, cancellationId);
+  if (!subscription) {
+    res.status(404).json({ error: "Not Found" });
+    return;
+  }
+
+  const offers = await listOffers(merchantId);
+  res.json({ offers: eligibleOffers(subscription, offers) });
 });
 
 export default router;
