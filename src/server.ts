@@ -14,6 +14,11 @@ const handleError: ErrorRequestHandler = (error, _req, res, _next) => {
     return;
   }
 
+  if (error.status >= 400 && error.status < 500) {
+    res.status(error.status).json({ error: error.message });
+    return;
+  }
+
   console.error(error);
   res.status(500).json({ error: "Internal Server Error" });
 };
