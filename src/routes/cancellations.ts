@@ -1,5 +1,11 @@
 import { Router } from "express";
-import { acceptOffer, findCancellationSubscription, listOffers, startCancellation } from "../data/cancellations";
+import {
+  acceptOffer,
+  confirmCancellation,
+  findCancellationSubscription,
+  listOffers,
+  startCancellation,
+} from "../data/cancellations";
 import { eligibleOffers } from "../eligibility";
 import { isUuid } from "../utils/uuid";
 
@@ -70,6 +76,32 @@ router.post("/cancellations/:id/accept", async (req, res) => {
   }
 
   const result = await acceptOffer(merchantId, subscriberId, cancellationId, offerId);
+  if (result === "not_found") {
+    res.status(404).json({ error: "Not Found" });
+    return;
+  }
+  if (result === "conflict") {
+    res.status(409).json({ error: "Conflict" });
+    return;
+  }
+
+  res.json({ cancellation: result });
+});
+
+router.post("/cancellations/:id/confirm", async (req, res) => {
+  const { merchantId, subscriberId } = req.auth;
+  if (!subscriberId) {
+    res.status(401).json({ error: "Unauthorized" });
+    return;
+  }
+
+  const cancellationId = req.params.id;
+  if (!isUuid(cancellationId)) {
+    res.status(404).json({ error: "Not Found" });
+    return;
+  }
+
+  const result = await confirmCancellation(merchantId, subscriberId, cancellationId);
   if (result === "not_found") {
     res.status(404).json({ error: "Not Found" });
     return;
