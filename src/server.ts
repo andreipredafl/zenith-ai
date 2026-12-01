@@ -1,11 +1,17 @@
-import express from "express";
+import express, { type ErrorRequestHandler } from "express";
 import { auth } from "./middleware/auth";
 import ordersRouter from "./routes/orders";
 
 const app = express();
 
+const handleError: ErrorRequestHandler = (error, _req, res, _next) => {
+  console.error(error);
+  res.status(500).json({ error: "Internal Server Error" });
+};
+
 app.use("/v1", auth);
 app.use("/v1", ordersRouter);
+app.use(handleError);
 
 const port = Number(process.env.PORT ?? 3000);
 
