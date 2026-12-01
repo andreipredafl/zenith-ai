@@ -22,6 +22,3 @@ router.get("/orders", async (req, res) => {
 });
 
 export default router;
-
-// Context: auth middleware sets req.auth = { merchantId: string }.
-// The `orders` table has columns: id, merchant_id, total_cents, status.
