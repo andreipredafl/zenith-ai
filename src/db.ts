@@ -6,3 +6,7 @@ if (!connectionString) {
 }
 
 export const pool = new Pool({ connectionString });
+
+pool.on("error", (error) => {
+  console.error("Database connection error:", error.message);
+});
