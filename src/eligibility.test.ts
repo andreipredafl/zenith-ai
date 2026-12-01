@@ -58,6 +58,10 @@ describe("eligibleOffers", () => {
     expect(eligibleOffers({ ...subscription, discount_percent: 10 }, [discount])).toEqual([]);
   });
 
+  it("offers nothing to a canceled subscription", () => {
+    expect(eligibleOffers({ ...subscription, status: "canceled" }, [pause, downgrade, discount])).toEqual([]);
+  });
+
   it("ignores an offer of an unknown type", () => {
     expect(eligibleOffers(subscription, [{ ...pause, type: "free-month" }])).toEqual([]);
   });

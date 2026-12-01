@@ -15,6 +15,8 @@ export type Offer = {
 };
 
 export function eligibleOffers(subscription: Subscription, offers: Offer[]): Offer[] {
+  if (subscription.status === "canceled") return [];
+
   return offers.filter((offer) => {
     if (offer.type === "pause") return subscription.status === "active";
     if (offer.type === "downgrade") return offer.plan_price_cents !== null && offer.plan_price_cents < subscription.price_cents;

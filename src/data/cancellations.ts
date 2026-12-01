@@ -115,9 +115,10 @@ export async function confirmCancellation(merchantId: string, subscriberId: stri
     const decision = decide(attempt, null);
     if (decision === "conflict") return "conflict";
     if (decision === "apply") {
-      await db.query("UPDATE subscriptions SET status = 'canceled', canceled_at = now() WHERE id = $1", [
-        attempt.subscription_id,
-      ]);
+      await db.query(
+        "UPDATE subscriptions SET status = 'canceled', canceled_at = now() WHERE id = $1 AND status <> 'canceled'",
+        [attempt.subscription_id]
+      );
       await db.query("UPDATE cancellation_attempts SET outcome = 'canceled' WHERE id = $1", [attempt.id]);
     }
 
