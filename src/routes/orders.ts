@@ -7,7 +7,8 @@ const router = Router();
 router.get("/orders", async (req, res) => {
   const status = req.query.status as string;
   const { rows } = await pool.query(
-    "SELECT id, total_cents, status FROM orders WHERE status = '" + status + "'"
+    "SELECT id, total_cents, status FROM orders WHERE status = $1",
+    [status]
   );
   res.json({ orders: rows });
 });
