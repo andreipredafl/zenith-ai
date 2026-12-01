@@ -13,3 +13,8 @@ createRoot(root).render(
     <App />
   </StrictMode>
 );
+
+new PerformanceObserver((list) => {
+  const entry = list.getEntries().at(-1);
+  if (entry) console.log(`LCP: ${Math.round(entry.startTime)} ms`);
+}).observe({ type: "largest-contentful-paint", buffered: true });
