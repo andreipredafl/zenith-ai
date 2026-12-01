@@ -47,7 +47,8 @@ npm run test:e2e
 - Part 2: migrations in `db/migrations` with the live migration steps in
   `docs/MIGRATION.md`, the API in `src/routes` and `src/data`, the React flow in `web/src`
 - Part 3: `docs/PIPELINE.md` and the workflow in `.github/workflows/ci.yml`
-- Part 4: unit tests next to the code and one Playwright test in `e2e`
+- Part 4: unit tests next to the code, one Playwright test in `e2e` and
+  `docs/VERIFICATION.md`
 - Technical questions: answers in `docs/QUESTIONS.md`
 
 ## Key decisions
@@ -93,13 +94,7 @@ orchestrator, with agents that propose a planned solution, write parts of the co
 services and UI elements, and agents that review in the browser, review the code for
 best practices and describe better alternatives
 
-- Proposals I rejected as overcomplicated: Row Level Security, a type guard helper for
-  the order status, a 200 line bug report
-- A review pass found three API bugs the first version missed. One of them: an offer
-  could still be accepted on a subscription that was already canceled. Each fix has a
-  test or a before and after I could run myself
-- How it was checked: unit tests written first, a throwaway database for the API checks,
-  the flow driven in a real browser, and the Playwright test
+What I rejected and how I checked the result is in `docs/VERIFICATION.md`
 
 ## For a production environment
 
@@ -110,5 +105,4 @@ support files: special patterns for the AI to respect and things to avoid
 ## Not finished
 
 - `SECURITY.md`, `PERF.md` and `ON-CALL.md`
-- `VERIFICATION.md`. The short version is the AI section above
 - The backup and rollback plan
