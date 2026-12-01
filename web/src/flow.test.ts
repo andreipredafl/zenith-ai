@@ -1,0 +1,85 @@
+import { describe, expect, it } from "vitest";
+import type { Offer, Subscription } from "./api";
+import { initialState, reducer, type Action, type State } from "./flow";
+
+const subscription: Subscription = {
+  id: "subscription",
+  plan: "Premium",
+  price_cents: 2900,
+  status: "active",
+  paused_until: null,
+  discount_percent: null,
+};
+
+const offer: Offer = {
+  id: "offer",
+  type: "discount",
+  pause_days: null,
+  plan: null,
+  plan_price_cents: null,
+  discount_percent: 20,
+};
+
+const ready: State = { step: "ready", subscription, request: "idle" };
+
+const choosing: State = {
+  step: "choosing",
+  subscription,
+  cancellationId: "cancellation",
+  offers: [offer],
+  request: "idle",
+};
+
+const offersLoaded: Action = { type: "offersLoaded", cancellationId: "cancellation", offers: [offer] };
+
+describe("reducer", () => {
+  it("starts by loading", () => {
+    expect(initialState).toEqual({ step: "loading" });
+  });
+
+  it("shows the subscription once it has loaded", () => {
+    expect(reducer(initialState, { type: "loaded", subscription })).toEqual(ready);
+  });
+
+  it("shows a failure when the subscription cannot be loaded", () => {
+    expect(reducer(initialState, { type: "loadFailed" })).toEqual({ step: "failed" });
+  });
+
+  it("goes back to loading when the page is reloaded", () => {
+    expect(reducer({ step: "failed" }, { type: "loadStarted" })).toEqual({ step: "loading" });
+  });
+
+  it("marks the request as pending, replacing an earlier failure", () => {
+    const failed: State = { ...ready, request: "failed" };
+    expect(reducer(failed, { type: "requestStarted" })).toEqual({ ...ready, request: "pending" });
+  });
+
+  it("stays on the same step when a request fails", () => {
+    const pending: State = { ...choosing, request: "pending" };
+    expect(reducer(pending, { type: "requestFailed" })).toEqual({ ...choosing, request: "failed" });
+  });
+
+  it("shows the offers after a cancellation has started", () => {
+    const pending: State = { ...ready, request: "pending" };
+    expect(reducer(pending, offersLoaded)).toEqual(choosing);
+  });
+
+  it("ignores offers that arrive when no cancellation was started", () => {
+    expect(reducer(initialState, offersLoaded)).toEqual(initialState);
+  });
+
+  it("shows the result after an offer is accepted or the cancellation confirmed", () => {
+    const updated: Subscription = { ...subscription, discount_percent: 20 };
+    const action: Action = { type: "finished", subscription: updated, message: "You now have 20% off" };
+    expect(reducer(choosing, action)).toEqual({
+      step: "done",
+      subscription: updated,
+      message: "You now have 20% off",
+    });
+  });
+
+  it("ignores a result that arrives outside the offers step", () => {
+    const action: Action = { type: "finished", subscription, message: "Done" };
+    expect(reducer(ready, action)).toEqual(ready);
+  });
+});

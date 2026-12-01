@@ -1,0 +1,66 @@
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  color: #111;
+}
+
+main {
+  max-width: 24rem;
+  margin: 4rem auto;
+  padding: 0 1rem;
+}
+
+h1 {
+  font-size: 1.25rem;
+}
+
+h2 {
+  font-size: 1rem;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: 5rem 1fr;
+  gap: 0.25rem;
+}
+
+dt {
+  color: #666;
+}
+
+dd {
+  margin: 0;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+button {
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.6rem;
+  font: inherit;
+  color: #fff;
+  background: #111;
+  border: 1px solid #111;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button.secondary {
+  color: #111;
+  background: #fff;
+  border-color: #ccc;
+}
+
+button:disabled {
+  opacity: 0.5;
+}
+
+[role="alert"] {
+  color: #b00020;
+}
