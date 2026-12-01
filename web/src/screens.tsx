@@ -110,11 +110,13 @@ export function Offers({
 export function Result({
   subscription,
   message,
+  pending,
   heading,
   onBack,
 }: {
   subscription: Subscription;
   message: string;
+  pending: boolean;
   heading: Ref<HTMLHeadingElement>;
   onBack: () => void;
 }) {
@@ -124,7 +126,9 @@ export function Result({
         {message}
       </h2>
       <Summary subscription={subscription} />
-      <button onClick={onBack}>Back to subscription</button>
+      <button disabled={pending} onClick={onBack}>
+        Back to subscription
+      </button>
     </section>
   );
 }

@@ -35,13 +35,13 @@ export function App() {
 
   async function accept(offer: Offer) {
     if (state.step !== "choosing") return;
-    dispatch({ type: "requestStarted" });
+    dispatch({ type: "acceptStarted", offer, message: acceptedMessage(offer) });
     try {
       await acceptOffer(state.cancellationId, offer.id);
-      dispatch({ type: "finished", subscription: await getSubscription(), message: acceptedMessage(offer) });
+      dispatch({ type: "accepted" });
     } catch (error) {
       console.error(error);
-      dispatch({ type: "requestFailed" });
+      dispatch({ type: "acceptFailed" });
     }
   }
 
@@ -102,8 +102,14 @@ export function App() {
         />
       )}
 
-      {state.step === "done" && (
-        <Result subscription={state.subscription} message={state.message} heading={heading} onBack={back} />
+      {(state.step === "accepting" || state.step === "done") && (
+        <Result
+          subscription={state.subscription}
+          message={state.message}
+          pending={state.step === "accepting"}
+          heading={heading}
+          onBack={back}
+        />
       )}
     </main>
   );
