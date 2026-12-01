@@ -1,6 +1,7 @@
 import express, { type ErrorRequestHandler } from "express";
 import { auth } from "./middleware/auth";
 import ordersRouter from "./routes/orders";
+import subscriptionsRouter from "./routes/subscriptions";
 
 const app = express();
 
@@ -13,6 +14,7 @@ const handleError: ErrorRequestHandler = (error, _req, res, _next) => {
 
 app.use("/v1", auth);
 app.use("/v1", ordersRouter);
+app.use("/v1", subscriptionsRouter);
 app.use((_req, res) => {
   res.status(404).json({ error: "Not Found" });
 });
