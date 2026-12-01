@@ -6,7 +6,7 @@ const router = Router();
 // GET /v1/orders?status=paid — list the CURRENT merchant's orders
 router.get("/orders", async (req, res) => {
   const status = req.query.status as string;
-  const rows = pool.query(
+  const { rows } = await pool.query(
     "SELECT id, total_cents, status FROM orders WHERE status = '" + status + "'"
   );
   res.json({ orders: rows });
