@@ -45,6 +45,14 @@ describe("reducer", () => {
     expect(reducer(initialState, { type: "loadFailed" })).toEqual({ step: "failed" });
   });
 
+  it("ignores a subscription that arrives outside the loading step", () => {
+    expect(reducer(choosing, { type: "loaded", subscription })).toEqual(choosing);
+  });
+
+  it("ignores a load failure that arrives outside the loading step", () => {
+    expect(reducer(ready, { type: "loadFailed" })).toEqual(ready);
+  });
+
   it("goes back to loading when the page is reloaded", () => {
     expect(reducer({ step: "failed" }, { type: "loadStarted" })).toEqual({ step: "loading" });
   });

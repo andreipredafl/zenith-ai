@@ -26,9 +26,11 @@ export function reducer(state: State, action: Action): State {
       return { step: "loading" };
 
     case "loaded":
+      if (state.step !== "loading") return state;
       return { step: "ready", subscription: action.subscription, request: "idle" };
 
     case "loadFailed":
+      if (state.step !== "loading") return state;
       return { step: "failed" };
 
     case "requestStarted":
